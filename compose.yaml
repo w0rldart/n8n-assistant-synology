@@ -191,9 +191,9 @@ services:
     depends_on:
       sandbox-certs:
         condition: service_completed_successfully
-    # Explicit, not env_file. n8n's own security checklist requires this. This
-    # container must never see N8N_ENCRYPTION_KEY, POSTGRES_PASSWORD or the
-    # model API key.
+    # Explicit, not env_file. With env_file every line of .env would reach this
+    # container, and it must never see N8N_ENCRYPTION_KEY, POSTGRES_PASSWORD or
+    # the model API key.
     environment:
       SANDBOX_API_KEYS: ${SANDBOX_API_KEY}
       SANDBOX_API_RUNNER_REGISTRATION_TOKEN: ${SANDBOX_REGISTRATION_TOKEN}

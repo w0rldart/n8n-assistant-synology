@@ -11,9 +11,14 @@ costs, and which of n8n's security controls still work afterwards. Every
 security claim here has a command behind it. [`verify.sh`](verify.sh) runs
 those commands on your hardware and prints the answers for your kernel.
 
+Two write-ups go with it: [Running the n8n Assistant code sandbox on Synology
+DSM](https://budurovici.com/notes/n8n-assistant-sandbox-synology-dsm) covers the five gaps and their fixes, and [Trust boundaries for
+AI-generated code in a self-hosted n8n](https://budurovici.com/notes/trust-boundaries-n8n-generated-code) covers what the workarounds cost,
+the boundaries around the sandbox, and where it should run instead.
+
 **This is not a drop-in deployment.** [`compose.yaml`](compose.yaml) is the
-file running on my NAS with secrets replaced. It expects an external Postgres
-and a shared Docker network you will not have. Take
+file running on my NAS with secrets replaced. It expects the external Postgres
+and the shared `svc` network from [w0rldart/n8n-stack-synology](https://github.com/w0rldart/n8n-stack-synology). Take
 [the five-line delta](#the-five-line-delta), not the file.
 
 ## If you arrived from an error message
