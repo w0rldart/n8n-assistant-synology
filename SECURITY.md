@@ -4,8 +4,10 @@ Eight controls the n8n sandbox service relies on. For each: what it is
 supposed to do, whether it does it on this kernel, and the command that
 establishes the answer.
 
-Measured on a DS720+, kernel `4.4.302+`, n8n 2.38.1, sandbox service 1.4.0,
-inner Docker 29.3.1, on 20 September 2026.
+Measured on Synology DSM 7 (Linux 4.4 kernel) with n8n 2.38.1, sandbox
+service 1.4.0 and inner Docker 29.3.1. Rechecked with `verify.sh` on n8n 2.47.7
+after a DSM update: the same kernel gaps, and every network control still
+blocking.
 
 [`verify.sh`](verify.sh) runs all of this on your own hardware.
 
@@ -174,7 +176,7 @@ The kernel has no CPU CFS scheduler, so `--cpus` is rejected at container
 create and Compose rejects `cpus:` on any service. There is no CPU control
 available at any layer on this host.
 
-Operationally this is the real risk on a four-core Celeron: a sandbox running
+Operationally this is the real risk on a small NAS CPU: a sandbox running
 generated code competes with everything else on the NAS, and nothing caps it.
 
 ## Per-sandbox process limit: lost, no replacement

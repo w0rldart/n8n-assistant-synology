@@ -11,15 +11,8 @@ Only the sandbox does.
 
 ## Tested on
 
-| Item | Value |
-|---|---|
-| NAS | Synology DS720+, Celeron J4125, 9.8 GB RAM |
-| Kernel | `4.4.302+ #86009 SMP Wed Nov 26 18:19:17 CST 2025 x86_64` |
-| Host Docker storage | btrfs |
-| n8n | 2.38.1 |
-| Sandbox service (api, runner, sandbox image) | 1.4.0 |
-| Inner Docker daemon | 29.3.1 |
-| Verified | 20 Sep 2026 |
+Synology DSM 7 with its Linux 4.4 kernel and btrfs storage. n8n 2.47.7, sandbox
+service 1.4.0, inner Docker 29.3.1.
 
 Verified result: the Assistant ran `uname -a && id && python3 -c ...` in a
 sandbox. Output showed the DSM kernel, `uid=1000(user)`, exit code 0.
@@ -210,10 +203,12 @@ One runner setting matters more here than on a normal host. It goes under
 SANDBOX_RUNNER_CAPACITY_TOTAL: "4"
 ```
 
-Leave `SANDBOX_RUNNER_IDLE_TTL_SECONDS` at its default of 3600. An idle
-sandbox costs a few MiB (runner at 228 MiB with one alive, 221 MiB with
-none). Reaping sooner saves nothing and discards the sandbox's files when a
-chat is paused.
+Set `SANDBOX_RUNNER_IDLE_TTL_SECONDS` to 900 rather than the default 3600.
+Memory is not the reason: an idle sandbox costs a few MiB (runner at 228 MiB
+with one alive, 221 MiB with none). Capacity is. An idle sandbox keeps its
+slot until it is reaped, so with a cap of 4 a few paused chats can block a new
+one for an hour. The cost is that a chat paused for more than 15 minutes loses
+the sandbox's files.
 
 ## The network controls survive, all of them
 
@@ -265,7 +260,7 @@ Move only the sandbox stack into a Debian VM under Virtual Machine Manager.
 A stock kernel has all five features, so n8n's Compose guide works unchanged
 and the runner can use `sysbox-runc` in place of `privileged: true`. n8n stays
 on the NAS and points its sandbox Service URL at the VM. The cost is RAM and
-CPU on a four-core Celeron.
+CPU on a small NAS.
 
 ## Checks
 

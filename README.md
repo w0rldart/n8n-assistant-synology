@@ -6,7 +6,7 @@ from n8n's own Compose guide. Synology's DSM kernel is missing five features
 that setup assumes, and each one surfaces only once the previous is fixed, in a
 different place and with an unrelated error message.
 
-This repo is what it took to get it running on a DS720+, what each workaround
+This repo is what it took to get it running on Synology DSM 7, what each workaround
 costs, and which of n8n's security controls still work afterwards. Every
 security claim here has a command behind it. [`verify.sh`](verify.sh) runs
 those commands on your hardware and prints the answers for your kernel.
@@ -89,29 +89,23 @@ runner registers only after it is up.
 
 ## Verified on
 
-| Item | Value |
-|---|---|
-| Hardware | Synology DS720+, Celeron J4125, 9.8 GB RAM |
-| Kernel | `4.4.302+ #86009 SMP Wed Nov 26 18:19:17 CST 2025 x86_64` |
-| Host Docker storage driver | btrfs |
-| n8n | 2.38.1 |
-| Sandbox service (api, runner, sandbox) | 1.4.0 |
-| Inner Docker daemon | 29.3.1 |
-| Date | 20 September 2026 |
+Synology DSM 7 with its Linux 4.4 kernel and btrfs storage, n8n 2.47.7, sandbox
+service 1.4.0 and inner Docker 29.3.1. Last checked with `verify.sh` in
+December 2026. A DSM update since the first check changed the kernel build and
+left all five gaps in place, so the same five settings still apply.
 
 Proof of life, run through the Assistant:
 
 ```
 uname -a && id && python3 -c "print(sum(range(1000)))"
 
-Linux sandbox 4.4.302+ #86009 SMP Wed Nov 26 18:19:17 CST 2025 x86_64 GNU/Linux
+Linux sandbox 4.4.302+ x86_64 GNU/Linux
 uid=1000(user) gid=1000(user) groups=1000(user)
 499500
 ```
 
 **Running a different model?** Run [`verify.sh`](verify.sh) and open an issue
-with the output. Your kernel may lack a different set of features, and the
-table above should become a list, not a single row.
+with the output. Your kernel may lack a different set of features.
 
 ## Security
 
